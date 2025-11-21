@@ -1,0 +1,67 @@
+[
+  {
+    "id": "s1",
+    "name": "daily_core_then_detail",
+    "action": "core_then_detail",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": ["region"],
+    "granularity": "day",
+    "simulate_peak": false
+  },
+  {
+    "id": "s2",
+    "name": "high_cost_peak_load",
+    "action": "high_cost_peak",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": ["channel"],
+    "granularity": "day",
+    "simulate_peak": true
+  },
+  {
+    "id": "s3",
+    "name": "early_morning_incomplete",
+    "action": "early_morning_incomplete",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": ["region"],
+    "granularity": "day"
+  },
+  {
+    "id": "s4",
+    "name": "complex_slicing",
+    "action": "complex_slicing",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": ["region", "channel"],
+    "granularity": "day"
+  },
+  {
+    "id": "s5",
+    "name": "malformed_input",
+    "action": "malformed_input",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": "Should be list but is a string",
+    "granularity": "day"
+  },
+  {
+    "id": "s6",
+    "name": "export_behavior",
+    "action": "export_behavior",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30",
+    "dimensions": [],
+    "granularity": "day"
+  }
+  ,{
+      "id": "s7",
+      "name": "pre_aggregation_compare",
+      "action": "pre_agg_vs_raw",
+      "start_date": "2025-11-01",
+      "end_date": "2025-11-30",
+      "dimensions": ["region"],
+      "granularity": "day"
+    }
+]

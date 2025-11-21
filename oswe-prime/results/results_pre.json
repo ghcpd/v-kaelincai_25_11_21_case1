@@ -1,0 +1,122 @@
+[
+  {
+    "id": "s1",
+    "name": "daily_core_then_detail",
+    "result": {
+      "status": "ok",
+      "elapsed": 2.5024033784866333,
+      "t1": 2.503675699234009,
+      "t2": 2.501131057739258,
+      "response": {
+        "status": "ok",
+        "query_id": "s1",
+        "metrics": {
+          "impressions": 690894,
+          "clicks": 68842,
+          "revenue": 666869.4600000018
+        },
+        "meta": {
+          "fetched_rows": 1350,
+          "used_pre_aggregation": false,
+          "freshness": {
+            "last_full_sync": null,
+            "last_incremental_sync": null,
+            "in_progress_incremental": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "s2",
+    "name": "high_cost_peak_load",
+    "result": {
+      "status": "ok",
+      "elapsed": 3.5004560947418213,
+      "response": {
+        "status": "ok",
+        "query_id": "s2",
+        "metrics": {
+          "impressions": 690894,
+          "clicks": 68842,
+          "revenue": 666869.4600000018
+        },
+        "meta": {
+          "fetched_rows": 1350,
+          "used_pre_aggregation": false,
+          "freshness": {
+            "last_full_sync": null,
+            "last_incremental_sync": null,
+            "in_progress_incremental": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "s3",
+    "name": "early_morning_incomplete",
+    "result": {
+      "status": "ok",
+      "elapsed": 2.5016863346099854,
+      "response": {
+        "status": "ok",
+        "query_id": "s3",
+        "metrics": {
+          "impressions": 690894,
+          "clicks": 68842,
+          "revenue": 666869.4600000018
+        },
+        "meta": {
+          "fetched_rows": 1350,
+          "used_pre_aggregation": false,
+          "freshness": {
+            "last_full_sync": null,
+            "last_incremental_sync": null,
+            "in_progress_incremental": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "s4",
+    "name": "complex_slicing",
+    "result": {
+      "status": "ok",
+      "elapsed": 2.501051902770996,
+      "rows": 1350
+    }
+  },
+  {
+    "id": "s5",
+    "name": "malformed_input",
+    "result": {
+      "status": "ok",
+      "error_handled": "dimensions must be a list of dimension names"
+    }
+  },
+  {
+    "id": "s6",
+    "name": "export_behavior",
+    "result": {
+      "status": "ok",
+      "export": {
+        "status": "ok",
+        "rows_exported": 1350,
+        "sync": true
+      }
+    }
+  },
+  {
+    "id": "s7",
+    "name": "pre_aggregation_compare",
+    "result": {
+      "status": "ok",
+      "a_time": 2.502565383911133,
+      "b_time": 2.501262664794922,
+      "elapsed": 2.5019140243530273,
+      "equal": false
+    }
+  }
+]
