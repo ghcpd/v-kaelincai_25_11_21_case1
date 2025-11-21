@@ -1,0 +1,138 @@
+[
+  {
+    "id": "normal_flow",
+    "description": "Daily KPI core request followed by dimension details; verify layered loading and caching.",
+    "initial_state": {"cache": "cold", "freshness_lag_minutes": 0, "peak_load": false},
+    "requests": [
+      {
+        "type": "core_kpis",
+        "params": {"time_granularity": "day", "filters": {}}
+      },
+      {
+        "type": "dimension_details",
+        "params": {"time_granularity": "day", "dimensions": ["region"], "filters": {"region": ["NA", "EU"]}}
+      }
+    ],
+    "expected_pre": {
+      "checks": {
+        "status": "success",
+        "latency_ms_gt": 3000,
+        "cache_hit": false,
+        "pre_aggregation_used": false
+      }
+    },
+    "expected_post": {
+      "checks": {
+        "status": "success",
+        "latency_core_ms_lt": 800,
+        "latency_dim_ms_lt": 1200,
+        "cache_hit_on_second_dim_call": true,
+        "pre_aggregation_used": true
+      }
+    }
+  },
+  {
+    "id": "peak_load_concurrency_control",
+    "description": "High-cost dimension filtering during peak load triggers throttling/circuit-breaker.",
+    "initial_state": {"peak_load": true},
+    "requests": [
+      {
+        "type": "dimension_details",
+        "params": {
+          "time_granularity": "day",
+          "dimensions": ["region", "channel"],
+          "filters": {"region": ["NA", "EU", "APAC"], "channel": ["email", "paid", "organic"], "nested": {"depth": [{"k": "v"}]}}
+        }
+      }
+    ],
+    "expected_pre": {
+      "checks": {
+        "status": "success",
+        "latency_ms_gt": 3500,
+        "pre_aggregation_used": false
+      }
+    },
+    "expected_post": {
+      "checks": {
+        "status": "throttled",
+        "circuit_breaker_triggered": true
+      }
+    }
+  },
+  {
+    "id": "early_morning_freshness",
+    "description": "Early morning request sees incremental in progress; freshness metadata should reflect incomplete data.",
+    "initial_state": {"freshness_lag_minutes": 60, "incremental_in_progress": true},
+    "requests": [
+      {
+        "type": "core_kpis",
+        "params": {"time_granularity": "day", "filters": {}}
+      }
+    ],
+    "expected_pre": {
+      "checks": {"status": "success"}
+    },
+    "expected_post": {
+      "checks": {"status": "success", "freshness_incomplete_data": true}
+    }
+  },
+  {
+    "id": "complex_slicing",
+    "description": "Deeply nested dimension filters handled with localized slicing and fallback paths.",
+    "initial_state": {"peak_load": false},
+    "requests": [
+      {
+        "type": "dimension_details",
+        "params": {
+          "time_granularity": "week",
+          "dimensions": ["channel"],
+          "filters": {"regions": [{"name": "NA", "countries": ["US", "CA"]}], "channels": ["search", "display"], "campaigns": [{"id": 1, "adgroups": [{"id": 10}, {"id": 11}]}]}
+        }
+      }
+    ],
+    "expected_pre": {
+      "checks": {"status": "success", "latency_ms_gt": 3000}
+    },
+    "expected_post": {
+      "checks": {"status": "success", "latency_dim_ms_lt": 1500, "pre_aggregation_used": true}
+    }
+  },
+  {
+    "id": "malformed_input",
+    "description": "Missing time granularity and non-string dimension triggers validation errors.",
+    "initial_state": {},
+    "requests": [
+      {
+        "type": "dimension_details",
+        "params": {"dimensions": [123], "filters": {}}
+      }
+    ],
+    "expected_pre": {
+      "checks": {"status": "error", "edge_case_flag": "malformed_input"}
+    },
+    "expected_post": {
+      "checks": {"malformed_input": true}
+    }
+  },
+  {
+    "id": "export_behavior_async",
+    "description": "Large export uses async queue; baseline export fails due to size.",
+    "initial_state": {},
+    "requests": [
+      {
+        "type": "core_kpis",
+        "params": {"time_granularity": "day", "filters": {}}
+      },
+      {
+        "type": "export",
+        "params": {"export_params": {"rows": 8000, "format": "csv"}}
+      }
+    ],
+    "expected_pre": {
+      "checks": {"status": "success", "export_status": "failed", "export_error": "export_too_large"}
+    },
+    "expected_post": {
+      "checks": {"status": "success", "export_async": true, "export_status": "completed"}
+    }
+  }
+]
