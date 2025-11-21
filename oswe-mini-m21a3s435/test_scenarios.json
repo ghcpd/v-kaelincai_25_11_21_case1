@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Standard flow: daily core then dims",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": false, "freshness_lag_minutes": 0, "peak_load": false},
+    "query": {"time_granularity": "day"},
+    "expected_pre": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false},
+    "expected_post": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": null}
+  },
+  {
+    "id": 2,
+    "name": "Cached core + fast follow-up",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": true, "freshness_lag_minutes": 0, "peak_load": false},
+    "query": {"time_granularity": "day","dimensions": {"region":"North"}},
+    "expected_pre": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false},
+    "expected_post": {"expect_status": "ok", "expect_cache_hit": true, "expect_preaggregated": true}
+  },
+  {
+    "id": 3,
+    "name": "High-cost dimension query during peak hours triggers circuit",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": false, "freshness_lag_minutes": 10, "peak_load": true},
+    "query": {"time_granularity": "day","dimensions": {"region":"North","channel":"Search","campaign": {"name":"big_campaign_with_many_filters_and_deep_nested_structure","a":1,"b":2}}},
+    "expected_pre": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false},
+    "expected_post": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": true, "expect_circuit_open": true}
+  },
+  {
+    "id": 4,
+    "name": "Early-morning partial data (incremental in progress)",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": false, "freshness_lag_minutes": 120, "peak_load": false},
+    "query": {"time_granularity": "day"},
+    "expected_pre": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false},
+    "expected_post": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false}
+  },
+  {
+    "id": 5,
+    "name": "Malformed input: missing granularity and wrong types",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": false, "freshness_lag_minutes": 0, "peak_load": false},
+    "query": {"dimensions": 12345},
+    "expected_pre": {"expect_status": "error"},
+    "expected_post": {"expect_status": "error"}
+  },
+  {
+    "id": 6,
+    "name": "Complex nested slicing should still be handled",
+    "mode": "core_then_dim",
+    "initial_state": {"cache_warm": false, "freshness_lag_minutes": 5, "peak_load": false},
+    "query": {"time_granularity": "day", "dimensions": {"region": ["North","South"], "filters": {"campaign": {"name": "X", "ids": [1,2,3,4,5]}}}},
+    "expected_pre": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": false},
+    "expected_post": {"expect_status": "ok", "expect_cache_hit": false, "expect_preaggregated": true}
+  }
+]
