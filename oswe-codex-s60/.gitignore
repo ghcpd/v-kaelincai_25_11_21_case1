@@ -1,0 +1,28 @@
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Virtual environments & local configs
+.env
+.env.*
+.venv/
+venv/
+ENV/
+
+# Generated reports & logs
+compare_report.md
+results/
+Project_A_BaselineReportService/results/
+Project_B_EnhancedReportService/results/
+
+# Run artifacts
+*.log
+*.tmp
