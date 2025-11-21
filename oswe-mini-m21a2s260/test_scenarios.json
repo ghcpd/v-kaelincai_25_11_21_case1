@@ -1,0 +1,32 @@
+[
+  {
+    "id": "normal_flow",
+    "query": {"date": "2025-11-20", "granularity": "day", "dimensions": ["region"], "filters": {"channel": "web"}},
+    "state": {"cache_warm": false, "freshness_lag": 0, "peak_load": false},
+    "expected": {"cache_hit": false, "used_pre_agg": true, "status": "ok"}
+  },
+  {
+    "id": "weak_peak_load",
+    "query": {"date": "2025-11-20", "granularity": "region", "dimensions": ["campaign"], "cost": 10},
+    "state": {"cache_warm": true, "freshness_lag": 0, "peak_load": true},
+    "expected": {"cache_hit": true, "circuit_or_rate_limited": true}
+  },
+  {
+    "id": "early_morning_incomplete",
+    "query": {"date": "2025-11-19", "granularity": "day", "dimensions": []},
+    "state": {"cache_warm": false, "freshness_lag": 120, "peak_load": false},
+    "expected": {"freshness_lag": 120, "status": "ok"}
+  },
+  {
+    "id": "complex_slicing",
+    "query": {"date": "2025-11-20", "granularity": "channel", "dimensions": ["region","campaign","ad_group"], "filters": {"region": ["north","south"],"campaign":{"id":123,"type":"brand"}}},
+    "state": {"cache_warm": false, "freshness_lag": 0, "peak_load": false},
+    "expected": {"status": "ok", "handled_complex_filters": true}
+  },
+  {
+    "id": "malformed_input",
+    "query": {"date": "2025-11-20", "dimensions": {"bad": "type"}},
+    "state": {"cache_warm": false, "freshness_lag": 0, "peak_load": false},
+    "expected": {"status": "error", "errors": ["missing_granularity","invalid_dimensions_type"]}
+  }
+]

@@ -1,0 +1,5 @@
+{'id': 'normal_flow', 'status': 'ok', 'latency': 2.500060796737671, 'cache_hit': False, 'used_pre_agg': False, 'freshness': {'fresh': True, 'lag_minutes': 0}, 'errors': [], 'passed': True}
+{'id': 'weak_peak_load', 'status': 'ok', 'latency': 2.500560760498047, 'cache_hit': False, 'used_pre_agg': False, 'freshness': {'fresh': True, 'lag_minutes': 0}, 'errors': [], 'passed': True}
+{'id': 'early_morning_incomplete', 'status': 'ok', 'latency': 1.5005574226379395, 'cache_hit': False, 'used_pre_agg': False, 'freshness': {'fresh': False, 'lag_minutes': 120}, 'errors': [], 'passed': True}
+{'id': 'complex_slicing', 'status': 'ok', 'latency': 2.5002248287200928, 'cache_hit': False, 'used_pre_agg': False, 'freshness': {'fresh': True, 'lag_minutes': 0}, 'errors': [], 'passed': True}
+{'id': 'malformed_input', 'status': 'error', 'latency': 2.5004122257232666, 'cache_hit': False, 'used_pre_agg': False, 'freshness': {'fresh': True, 'lag_minutes': 0}, 'errors': ['missing_granularity', 'invalid_dimensions_type'], 'passed': True}
