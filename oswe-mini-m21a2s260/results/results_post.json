@@ -1,0 +1,80 @@
+[
+  {
+    "id": "normal_flow",
+    "status": "ok",
+    "latency": 0.6010065078735352,
+    "cache_hit_core": false,
+    "cache_hit_detail": false,
+    "used_pre_agg": true,
+    "freshness": {
+      "fresh": true,
+      "lag_minutes": 0
+    },
+    "errors": [],
+    "export": {},
+    "passed": true
+  },
+  {
+    "id": "weak_peak_load",
+    "status": "ok",
+    "latency": 0.6007413864135742,
+    "cache_hit_core": false,
+    "cache_hit_detail": false,
+    "used_pre_agg": true,
+    "freshness": {
+      "fresh": true,
+      "lag_minutes": 0
+    },
+    "errors": [],
+    "export": {},
+    "passed": true
+  },
+  {
+    "id": "early_morning_incomplete",
+    "status": "ok",
+    "latency": 0.10018134117126465,
+    "cache_hit_core": false,
+    "cache_hit_detail": null,
+    "used_pre_agg": null,
+    "freshness": {
+      "fresh": false,
+      "lag_minutes": 120
+    },
+    "errors": [],
+    "export": {},
+    "passed": true
+  },
+  {
+    "id": "complex_slicing",
+    "status": "ok",
+    "latency": 0.6013491153717041,
+    "cache_hit_core": false,
+    "cache_hit_detail": false,
+    "used_pre_agg": true,
+    "freshness": {
+      "fresh": true,
+      "lag_minutes": 0
+    },
+    "errors": [],
+    "export": {},
+    "passed": true
+  },
+  {
+    "id": "malformed_input",
+    "status": "error",
+    "latency": 1.500615119934082,
+    "cache_hit_core": true,
+    "cache_hit_detail": false,
+    "used_pre_agg": false,
+    "freshness": {
+      "fresh": true,
+      "lag_minutes": 0
+    },
+    "errors": [
+      "missing_granularity",
+      "invalid_dimensions_type"
+    ],
+    "export": {},
+    "passed": true
+  }
+]
