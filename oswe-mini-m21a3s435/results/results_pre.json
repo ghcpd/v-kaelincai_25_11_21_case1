@@ -1,0 +1,461 @@
+{
+  "metrics": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Standard flow: daily core then dims",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1000,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 0
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1000,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 0
+          }
+        }
+      },
+      "measured_latency_ms": 3000,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "name": "Cached core + fast follow-up",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1000,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 0
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1000,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 0
+          }
+        }
+      },
+      "measured_latency_ms": 3000,
+      "pass": true
+    },
+    {
+      "id": 3,
+      "name": "High-cost dimension query during peak hours triggers circuit",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 990,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 11000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 10
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 990,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 11000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 10
+          }
+        }
+      },
+      "measured_latency_ms": 11000,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "name": "Early-morning partial data (incremental in progress)",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 880,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3600,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 120
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 880,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 3600,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 120
+          }
+        }
+      },
+      "measured_latency_ms": 3600,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "name": "Malformed input: missing granularity and wrong types",
+      "expected": {
+        "expect_status": "error"
+      },
+      "output": {
+        "core": {
+          "status": "error",
+          "errors": [
+            "missing time_granularity"
+          ],
+          "metrics": {},
+          "edge_case_flags": {}
+        },
+        "dims": {
+          "status": "error",
+          "errors": [
+            "missing time_granularity"
+          ],
+          "metrics": {},
+          "edge_case_flags": {}
+        }
+      },
+      "measured_latency_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 6,
+      "name": "Complex nested slicing should still be handled",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 995,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 6000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 5
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 995,
+            "kpi_b": 250
+          },
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 600
+              },
+              {
+                "name": "South",
+                "value": 400
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 700
+              },
+              {
+                "name": "Social",
+                "value": 300
+              }
+            ]
+          },
+          "latency_ms": 6000,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "nightly_full",
+            "freshness_lag_minutes": 5
+          }
+        }
+      },
+      "measured_latency_ms": 6000,
+      "pass": true
+    }
+  ]
+}

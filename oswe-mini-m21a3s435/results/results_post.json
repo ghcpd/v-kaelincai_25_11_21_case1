@@ -1,0 +1,308 @@
+{
+  "metrics": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Standard flow: daily core then dims",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": null
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1200,
+            "kpi_b": 300
+          },
+          "latency_ms": 400,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "metadata": {
+            "tooltips": {
+              "kpi_a": "Total revenue after discounts",
+              "kpi_b": "Active conversions in period"
+            }
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 700
+              },
+              {
+                "name": "South",
+                "value": 500
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 900
+              }
+            ]
+          },
+          "latency_ms": 800,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "rolling_incremental",
+            "freshness_lag_minutes": 0,
+            "in_progress": false
+          },
+          "incomplete_data": false
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "name": "Cached core + fast follow-up",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": true,
+        "expect_preaggregated": true
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1200,
+            "kpi_b": 300
+          },
+          "latency_ms": 50,
+          "cache_hit": true,
+          "pre_aggregated": true,
+          "metadata": {
+            "tooltips": {
+              "kpi_a": "Total revenue after discounts",
+              "kpi_b": "Active conversions in period"
+            }
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 700
+              },
+              {
+                "name": "South",
+                "value": 500
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 900
+              }
+            ]
+          },
+          "latency_ms": 50,
+          "cache_hit": true,
+          "pre_aggregated": true,
+          "freshness": {
+            "last_sync": "rolling_incremental",
+            "freshness_lag_minutes": 0,
+            "in_progress": false
+          },
+          "incomplete_data": false
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 3,
+      "name": "High-cost dimension query during peak hours triggers circuit",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": true,
+        "expect_circuit_open": true
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1190,
+            "kpi_b": 300
+          },
+          "latency_ms": 600,
+          "cache_hit": false,
+          "pre_aggregated": true,
+          "metadata": {
+            "tooltips": {
+              "kpi_a": "Total revenue after discounts",
+              "kpi_b": "Active conversions in period"
+            }
+          }
+        },
+        "dims": {
+          "status": "error",
+          "edge_case_flags": {
+            "circuit_open": true
+          },
+          "errors": [
+            "Too many heavy requests - try narrower filters or later"
+          ],
+          "latency_ms": 0
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "name": "Early-morning partial data (incremental in progress)",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": false
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1080,
+            "kpi_b": 300
+          },
+          "latency_ms": 400,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "metadata": {
+            "tooltips": {
+              "kpi_a": "Total revenue after discounts",
+              "kpi_b": "Active conversions in period"
+            }
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 700
+              },
+              {
+                "name": "South",
+                "value": 500
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 900
+              }
+            ]
+          },
+          "latency_ms": 800,
+          "cache_hit": false,
+          "pre_aggregated": false,
+          "freshness": {
+            "last_sync": "rolling_incremental",
+            "freshness_lag_minutes": 120,
+            "in_progress": true
+          },
+          "incomplete_data": true
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "name": "Malformed input: missing granularity and wrong types",
+      "expected": {
+        "expect_status": "error"
+      },
+      "output": {
+        "core": {
+          "status": "error",
+          "errors": [
+            "missing time_granularity"
+          ]
+        },
+        "dims": {
+          "status": "error",
+          "errors": [
+            "missing time_granularity"
+          ]
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    },
+    {
+      "id": 6,
+      "name": "Complex nested slicing should still be handled",
+      "expected": {
+        "expect_status": "ok",
+        "expect_cache_hit": false,
+        "expect_preaggregated": true
+      },
+      "output": {
+        "core": {
+          "status": "ok",
+          "metrics": {
+            "kpi_a": 1195,
+            "kpi_b": 300
+          },
+          "latency_ms": 100,
+          "cache_hit": false,
+          "pre_aggregated": true,
+          "metadata": {
+            "tooltips": {
+              "kpi_a": "Total revenue after discounts",
+              "kpi_b": "Active conversions in period"
+            }
+          }
+        },
+        "dims": {
+          "status": "ok",
+          "dimensions": {
+            "region": [
+              {
+                "name": "North",
+                "value": 700
+              },
+              {
+                "name": "South",
+                "value": 500
+              }
+            ],
+            "channel": [
+              {
+                "name": "Search",
+                "value": 900
+              }
+            ]
+          },
+          "latency_ms": 150,
+          "cache_hit": false,
+          "pre_aggregated": true,
+          "freshness": {
+            "last_sync": "rolling_incremental",
+            "freshness_lag_minutes": 5,
+            "in_progress": true
+          },
+          "incomplete_data": true
+        }
+      },
+      "measured_runtime_ms": 0,
+      "pass": true
+    }
+  ]
+}
