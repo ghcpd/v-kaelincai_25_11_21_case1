@@ -1,0 +1,385 @@
+[
+  {
+    "id": "normal_flow_daily_core_then_dimension",
+    "description": "Baseline renders full KPI payload each time while enhanced service performs layered loading with caching and pre-aggregation.",
+    "initial_state": {
+      "cache_pre_warm": false,
+      "freshness_lag_minutes": 0,
+      "peak_load": false
+    },
+    "steps": [
+      {
+        "name": "core_fetch",
+        "request": {
+          "layer": "core",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-20"},
+          "dimensions": ["region", "channel"],
+          "filters": {
+            "any": [
+              {"field": "region", "op": "in", "value": ["NA", "EU"]},
+              {"field": "channel", "op": "eq", "value": "search"}
+            ]
+          },
+          "columns": ["impressions", "revenue"]
+        }
+      },
+      {
+        "name": "dimension_follow_up",
+        "request": {
+          "layer": "dimension",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-20"},
+          "dimensions": ["region", "channel", "campaign"],
+          "filters": {"field": "channel", "op": "in", "value": ["search", "display"]},
+          "virtual_window": {"offset": 0, "limit": 10},
+          "columns": ["region", "channel", "campaign", "impressions"]
+        }
+      }
+    ],
+    "expected_pre": {
+      "steps": {
+        "core_fetch": {
+          "status": "ok",
+          "max_latency_ms": 5200,
+          "cache_hit": false,
+          "pre_aggregation": false
+        },
+        "dimension_follow_up": {
+          "status": "ok",
+          "max_latency_ms": 5400,
+          "cache_hit": false,
+          "pre_aggregation": false
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["full_reload_per_slice"]
+      }
+    },
+    "expected_post": {
+      "steps": {
+        "core_fetch": {
+          "status": "ok",
+          "max_latency_ms": 1200,
+          "cache_hit": false,
+          "pre_aggregation": true,
+          "freshness_status": "complete"
+        },
+        "dimension_follow_up": {
+          "status": "ok",
+          "max_latency_ms": 700,
+          "cache_hit": false,
+          "pre_aggregation": false,
+          "required_edge_flags": ["localized_slice"]
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["localized_slice"]
+      }
+    }
+  },
+  {
+    "id": "peak_load_costly_dimension",
+    "description": "High-concurrency window with cost-based throttling and circuit breaking.",
+    "initial_state": {
+      "peak_load": true,
+      "cache_pre_warm": false
+    },
+    "steps": [
+      {
+        "name": "high_cost_dimension",
+        "request": {
+          "layer": "dimension",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-21"},
+          "dimensions": ["region", "channel", "campaign"],
+          "filters": {
+            "all": [
+              {"field": "region", "op": "in", "value": ["NA", "APAC", "LATAM"]},
+              {
+                "any": [
+                  {"field": "campaign", "op": "contains", "value": "holiday"},
+                  {"field": "channel", "op": "eq", "value": "display"}
+                ]
+              },
+              {"not": {"field": "channel", "op": "eq", "value": "email"}}
+            ]
+          },
+          "columns": ["region", "campaign", "impressions", "clicks"]
+        }
+      }
+    ],
+    "expected_pre": {
+      "steps": {
+        "high_cost_dimension": {
+          "status": "timeout",
+          "max_latency_ms": 8000,
+          "cache_hit": false,
+          "pre_aggregation": false
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["peak_timeout"]
+      }
+    },
+    "expected_post": {
+      "steps": {
+        "high_cost_dimension": {
+          "status": "circuit_open",
+          "max_latency_ms": 200,
+          "cache_hit": false,
+          "pre_aggregation": false,
+          "circuit_breaker": true,
+          "required_edge_flags": ["circuit_breaker"]
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["circuit_breaker"]
+      }
+    }
+  },
+  {
+    "id": "early_morning_incomplete_data",
+    "description": "Freshness tracking during early-morning incremental loads.",
+    "initial_state": {
+      "freshness_lag_minutes": 180,
+      "incremental_incomplete": true,
+      "early_morning": true
+    },
+    "steps": [
+      {
+        "name": "core_fetch",
+        "request": {
+          "layer": "core",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-20", "end": "2025-11-20"},
+          "dimensions": ["region"],
+          "filters": {"field": "region", "op": "in", "value": ["NA", "APAC"]},
+          "columns": ["impressions", "clicks"]
+        }
+      },
+      {
+        "name": "dimension_follow_up",
+        "request": {
+          "layer": "dimension",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-20", "end": "2025-11-20"},
+          "dimensions": ["region", "channel"],
+          "filters": {"field": "region", "op": "eq", "value": "NA"},
+          "virtual_window": {"offset": 0, "limit": 5},
+          "columns": ["region", "channel", "impressions"]
+        }
+      }
+    ],
+    "expected_pre": {
+      "steps": {
+        "core_fetch": {
+          "status": "ok",
+          "max_latency_ms": 5200,
+          "cache_hit": false
+        },
+        "dimension_follow_up": {
+          "status": "ok",
+          "max_latency_ms": 5400,
+          "cache_hit": false
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["full_reload_per_slice"]
+      }
+    },
+    "expected_post": {
+      "steps": {
+        "core_fetch": {
+          "status": "ok",
+          "max_latency_ms": 1500,
+          "freshness_status": "in_progress",
+          "in_progress": true
+        },
+        "dimension_follow_up": {
+          "status": "ok",
+          "max_latency_ms": 750,
+          "cache_hit": false,
+          "required_edge_flags": ["localized_slice"]
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["incremental_in_progress"]
+      }
+    }
+  },
+  {
+    "id": "complex_slicing_with_async_export",
+    "description": "Large filtered export uses async queue with polling and localized slicing cache.",
+    "initial_state": {
+      "cache_pre_warm": true
+    },
+    "steps": [
+      {
+        "name": "dimension_initial",
+        "request": {
+          "layer": "dimension",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-21"},
+          "dimensions": ["region", "channel", "campaign"],
+          "filters": {
+            "all": [
+              {"field": "region", "op": "in", "value": ["NA", "EU", "APAC"]},
+              {
+                "any": [
+                  {"field": "channel", "op": "eq", "value": "search"},
+                  {"field": "campaign", "op": "contains", "value": "launch"}
+                ]
+              }
+            ]
+          },
+          "virtual_window": {"offset": 0, "limit": 5},
+          "columns": ["region", "channel", "campaign", "impressions", "revenue"]
+        }
+      },
+      {
+        "name": "dimension_cached",
+        "request": {
+          "layer": "dimension",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-21"},
+          "dimensions": ["region", "channel", "campaign"],
+          "filters": {
+            "all": [
+              {"field": "region", "op": "in", "value": ["NA", "EU", "APAC"]},
+              {
+                "any": [
+                  {"field": "channel", "op": "eq", "value": "search"},
+                  {"field": "campaign", "op": "contains", "value": "launch"}
+                ]
+              }
+            ]
+          },
+          "virtual_window": {"offset": 0, "limit": 5},
+          "columns": ["region", "channel", "campaign", "impressions", "revenue"]
+        }
+      },
+      {
+        "name": "async_export",
+        "request": {
+          "layer": "export",
+          "time_granularity": "daily",
+          "time_range": {"start": "2025-11-19", "end": "2025-11-21"},
+          "dimensions": ["region"],
+          "filters": {"field": "region", "op": "in", "value": ["NA", "APAC"]},
+          "export": {
+            "columns": ["region", "impressions", "revenue"],
+            "row_estimate": 6000,
+            "requested_columns": 3,
+            "estimated_rows": 6000
+          }
+        }
+      },
+      {
+        "name": "poll_async",
+        "wait_ms": 400,
+        "request": {
+          "layer": "export",
+          "action": "poll",
+          "task_id_from": "async_export"
+        }
+      }
+    ],
+    "expected_pre": {
+      "steps": {
+        "dimension_initial": {
+          "status": "ok",
+          "max_latency_ms": 5600,
+          "cache_hit": false
+        },
+        "dimension_cached": {
+          "status": "ok",
+          "max_latency_ms": 5600,
+          "cache_hit": false
+        },
+        "async_export": {
+          "status": "ok",
+          "max_latency_ms": 5800,
+          "export_mode": "sync"
+        },
+        "poll_async": {
+          "status": "error",
+          "expect_errors": true
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["full_reload_per_slice"]
+      }
+    },
+    "expected_post": {
+      "steps": {
+        "dimension_initial": {
+          "status": "ok",
+          "max_latency_ms": 800,
+          "cache_hit": false,
+          "required_edge_flags": ["localized_slice"]
+        },
+        "dimension_cached": {
+          "status": "ok",
+          "max_latency_ms": 400,
+          "cache_hit": true,
+          "required_edge_flags": ["cache_hit"]
+        },
+        "async_export": {
+          "status": "accepted",
+          "max_latency_ms": 200,
+          "export_mode": "async",
+          "async_task": true
+        },
+        "poll_async": {
+          "status": "complete",
+          "max_latency_ms": 200,
+          "required_edge_flags": ["async_export"]
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["async_export", "cache_hit"]
+      }
+    }
+  },
+  {
+    "id": "malformed_input_rejected",
+    "description": "Validates defensive programming with malformed payloads.",
+    "initial_state": {},
+    "steps": [
+      {
+        "name": "bad_request",
+        "request": {
+          "layer": "core",
+          "time_range": {"start": "2025-11-21", "end": "2025-11-20"},
+          "dimensions": "region",
+          "filters": {"field": "region", "op": "eq", "value": 5}
+        }
+      }
+    ],
+    "expected_pre": {
+      "steps": {
+        "bad_request": {
+          "status": "error",
+          "expect_errors": true,
+          "error_contains": "time_range"
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["invalid_payload"]
+      }
+    },
+    "expected_post": {
+      "steps": {
+        "bad_request": {
+          "status": "bad_request",
+          "expect_errors": true,
+          "required_edge_flags": ["validation_failure"]
+        }
+      },
+      "summary": {
+        "edge_case_flags": ["validation_failure"]
+      }
+    }
+  }
+]

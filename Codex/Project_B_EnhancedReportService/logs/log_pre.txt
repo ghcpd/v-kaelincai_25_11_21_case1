@@ -1,0 +1,9 @@
+Test results for Project_B_EnhancedReportService (baseline)
+------------------------------------------------------------
+Scenarios: 5  Passed: 5  Failed: 0
+Average latency: 4230.0 ms | Cache hit rate: 0.0
+[PASS] normal_flow_daily_core_then_dimension: Baseline renders full KPI payload each time while enhanced service performs layered loading with caching and pre-aggregation.
+[PASS] peak_load_costly_dimension: High-concurrency window with cost-based throttling and circuit breaking.
+[PASS] early_morning_incomplete_data: Freshness tracking during early-morning incremental loads.
+[PASS] complex_slicing_with_async_export: Large filtered export uses async queue with polling and localized slicing cache.
+[PASS] malformed_input_rejected: Validates defensive programming with malformed payloads.

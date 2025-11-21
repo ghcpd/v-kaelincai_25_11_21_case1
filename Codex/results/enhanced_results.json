@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "total_scenarios": 5,
+    "steps_executed": 10,
+    "passed": 5,
+    "failed": 0,
+    "average_latency_ms": 282.4,
+    "cache_hit_rate": 0.2,
+    "pre_aggregation_rate": 0.2,
+    "edge_case_coverage_ratio": 1.0,
+    "comparison_to_pre": {
+      "latency_reduction_ratio": 14.979,
+      "cache_hit_improvement": 0.2,
+      "error_delta": 0,
+      "edge_case_coverage_gain": 0.0
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "normal_flow_daily_core_then_dimension",
+      "description": "Baseline renders full KPI payload each time while enhanced service performs layered loading with caching and pre-aggregation.",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "core_fetch",
+          "status": "ok",
+          "latency_ms": 617.5,
+          "cache_hit": false,
+          "pre_aggregation_used": true,
+          "edge_case_flags": [],
+          "errors": []
+        },
+        {
+          "name": "dimension_follow_up",
+          "status": "ok",
+          "latency_ms": 420.0,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "localized_slice"
+          ],
+          "errors": []
+        }
+      ],
+      "issues": [],
+      "edge_case_flags": [
+        "localized_slice"
+      ]
+    },
+    {
+      "scenario_id": "peak_load_costly_dimension",
+      "description": "High-concurrency window with cost-based throttling and circuit breaking.",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "high_cost_dimension",
+          "status": "circuit_open",
+          "latency_ms": 35,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "circuit_breaker"
+          ],
+          "errors": [
+            "cost_exceeded_during_peak"
+          ]
+        }
+      ],
+      "issues": [],
+      "edge_case_flags": [
+        "circuit_breaker"
+      ]
+    },
+    {
+      "scenario_id": "early_morning_incomplete_data",
+      "description": "Freshness tracking during early-morning incremental loads.",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "core_fetch",
+          "status": "ok",
+          "latency_ms": 617.5,
+          "cache_hit": false,
+          "pre_aggregation_used": true,
+          "edge_case_flags": [
+            "incremental_in_progress"
+          ],
+          "errors": []
+        },
+        {
+          "name": "dimension_follow_up",
+          "status": "ok",
+          "latency_ms": 420.0,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "localized_slice"
+          ],
+          "errors": []
+        }
+      ],
+      "issues": [],
+      "edge_case_flags": [
+        "incremental_in_progress",
+        "localized_slice"
+      ]
+    },
+    {
+      "scenario_id": "complex_slicing_with_async_export",
+      "description": "Large filtered export uses async queue with polling and localized slicing cache.",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "dimension_initial",
+          "status": "ok",
+          "latency_ms": 420.0,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "localized_slice"
+          ],
+          "errors": []
+        },
+        {
+          "name": "dimension_cached",
+          "status": "ok",
+          "latency_ms": 189.0,
+          "cache_hit": true,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "localized_slice",
+            "cache_hit"
+          ],
+          "errors": []
+        },
+        {
+          "name": "async_export",
+          "status": "accepted",
+          "latency_ms": 35,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "async_export"
+          ],
+          "errors": []
+        },
+        {
+          "name": "poll_async",
+          "status": "complete",
+          "latency_ms": 20,
+          "cache_hit": true,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "async_export"
+          ],
+          "errors": []
+        }
+      ],
+      "issues": [],
+      "edge_case_flags": [
+        "async_export",
+        "cache_hit",
+        "localized_slice"
+      ]
+    },
+    {
+      "scenario_id": "malformed_input_rejected",
+      "description": "Validates defensive programming with malformed payloads.",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "bad_request",
+          "status": "bad_request",
+          "latency_ms": 50,
+          "cache_hit": false,
+          "pre_aggregation_used": false,
+          "edge_case_flags": [
+            "validation_failure"
+          ],
+          "errors": [
+            "invalid time_range: start after end",
+            "time_granularity missing or invalid",
+            "dimensions must be a list"
+          ]
+        }
+      ],
+      "issues": [],
+      "edge_case_flags": [
+        "validation_failure"
+      ]
+    }
+  ]
+}

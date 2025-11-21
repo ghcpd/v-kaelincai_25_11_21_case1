@@ -1,0 +1,465 @@
+Role
+
+You are a software engineer responsible for implementing and testing the capabilities of AI models on the Enhancement subtype within the Feature & improvement category.
+Your task is to provide a working Python-based data-service implementation that performs performance and interaction enhancements for operational analytics reporting, handling layered loading, caching, pre-aggregation, incremental updates, concurrency control, and export optimization while ensuring correctness and robustness.
+You also need to generate automated test cases and a fully reproducible environment to verify your implementation. Generate code files for two projects with a before-and-after comparison, and store them in two separate folders.
+Ensure that all necessary setup files (e.g., requirements.txt, setup.sh), test code, and an automated run script (e.g., run_tests.sh) are generated so that all tests can be executed with a single command.
+
+Description
+
+This experiment evaluates AI models’ ability to implement and optimize an Enhancement to an existing operational reporting system focusing on loading performance, interaction responsiveness, data freshness, and export flexibility.
+
+The current Daily/Weekly/Monthly KPI report system has the following issues:
+
+First load P95 ≈ 4.2s; high-concurrency periods cause intermittent timeouts.
+
+Multi-dimensional slicing (region/channel/campaign) requires full-page reloads, resulting in repeated heavy queries.
+
+Export produces only static full-page Excel files, without column customization or filtered exports.
+
+During peak hours (10:00–11:00), users experience noticeable latency, and early-morning users often see incomplete previous-day data due to batch delays.
+
+The improved version (Project B) must implement a redesigned, modernized, and optimized service with:
+
+Layered data loading: fast core KPI initialization + deferred granular dimension loading.
+
+Pre-aggregated OLAP backend (ClickHouse/Druid) with nightly full and rolling incremental aggregation pipelines.
+
+Localized slicing with in-memory dataset caching and lightweight filtering (simulating front-end virtualization logic).
+
+Incremental freshness tracking: metadata showing last successful sync and early-morning incremental completion.
+
+Smart column configuration: customizable visibility/order, both for viewing and exporting.
+
+Concurrency control with cost-based throttling and circuit breaking.
+
+Asynchronous export task queue for large exports.
+
+Clear metric-explanation tooltips (conceptually at the API metadata level).
+
+Key evaluation criteria include:
+
+Correctness of enhancement implementation.
+
+Improvement of simulated query latency, cache hit rate, and layered loading performance.
+
+Handling of edge cases: malformed inputs, hidden vulnerabilities, non-string inputs, and complex nested filters.
+
+Automated test coverage for performance paths and error handling.
+
+Reproducible environment and one-command test execution.
+
+Quantitative evaluation: pass/fail per test case, edge-case coverage, throughput improvement simulation.
+
+Shape
+
+Requirements for the AI Model Output
+
+Shape
+
+Test Scenario & Description
+The model must clearly describe test scenarios validating the Enhancement behavior of the improved operational reporting service, including:
+
+Standard flow:
+User requests daily KPIs, receives core KPIs quickly, then dimension details via follow-up calls with reduced latency.
+
+Pre-aggregation vs raw mode:
+Queries should correctly hit OLAP pre-aggregated tables under supported granularities (day/channel/region).
+
+Layered loading behavior:
+First call: core KPIs only
+Second call: dimension details or sliced data
+Evaluated by latency differences.
+
+Incremental freshness:
+Early morning requests may receive partial data; system provides freshness metadata and “in-progress” indicators.
+
+Concurrency & circuit breaking:
+High-cost queries in peak periods trigger rate limits or fallbacks.
+
+Smart export behavior:
+Small exports synchronous; large exports shift to async tasks with task polling.
+
+Error handling:
+Missing fields, type errors, malformed dimension structures, invalid time granularities.
+
+Expected runtime behavior:
+
+Project code lives under two folders:
+
+Project_A_BaselineReportService
+
+Project_B_EnhancedReportService
+
+Each project has its own src/, tests/, environment setup, and run_tests.sh.
+
+The test harness will:
+
+Invoke service entrypoints
+
+Simulate latency values
+
+Trigger edge cases
+
+Compare outputs with expected results
+
+Shape
+
+Test Data Generation
+Generate ≥5 structured test cases, stored as test_scenarios.json, covering:
+
+Normal flow
+
+Daily KPI core request + follow-up dimension fetch.
+
+Expected low latency after caching.
+
+Weak/peak load flow
+
+High-cost dimension filtering during peak hours.
+
+Expected: rate limit or alternative suggestion, circuit breaker flags.
+
+Early-morning incomplete-data scenario
+
+Freshness metadata indicates partial completion.
+
+KPI values marked with incomplete_data: true (simulated).
+
+Complex slicing
+
+Deeply nested dimension filters.
+
+Validate correct handling and performance fallback paths.
+
+Malformed input
+
+Missing time granularity.
+
+Non-string type for dimensions.
+
+Unexpected nested structures.
+
+Each test case must specify:
+
+Initial backend state (cache warm/cold, freshness lag, peak load).
+
+Expected runtime behavior (cache-hit flag, pre-aggregation usage, circuit breaker trigger).
+
+Expected output fields:
+
+status
+
+metrics
+
+edge_case_flags
+
+errors
+
+Shape
+
+Reproducible Environment
+Each project must provide:
+
+requirements.txt
+
+setup.sh to create venv and install dependencies
+
+Optional Dockerfile
+
+Documentation in README.md explaining:
+
+Environment setup
+
+Running tests
+
+Project structure
+
+Shape
+
+Test Code
+Test code must:
+
+a. Load structured scenarios from test_scenarios.json.
+b. Invoke both Project A (baseline) and Project B (enhanced) implementations.
+c. Validate:
+
+Latency improvements
+
+Pre-aggregation correctness
+
+Freshness indicator logic
+
+Circuit breaker & rate-limit behavior
+
+Export async/sync correctness
+
+Proper error handling
+
+d. Compute evaluation metrics:
+
+Number of scenarios executed
+
+Number passed/failed
+
+Edge-case coverage ratio
+
+Improvement ratio (latency, cache hit rate, reduced errors)
+
+e. Save results:
+
+results_pre.json / results_post.json
+
+log_pre.txt / log_post.txt
+
+Shape
+
+Execution Scripts
+Each project must include run_tests.sh to:
+
+Prepare the environment
+
+Execute all tests
+
+Collect result logs
+
+Write outputs to project-level results/
+
+A root-level run_all.sh must:
+
+Execute tests for Project A then Project B
+
+Aggregate all results under /results
+
+Produce compare_report.md with:
+
+Latency comparison
+
+Edge-case handling improvement
+
+Concurrency behavior differences
+
+Freshness handling improvements
+
+Export behavior differences
+
+Shape
+
+Expected Output
+For each test case provide:
+
+results_pre.json / results_post.json comparing expected vs actual
+
+Detailed logs for failures
+
+Improvement analysis, including:
+
+Latency reduction
+
+Better handling of malformed inputs
+
+Correctness of layered loading
+
+Higher coverage of edge cases
+
+Final compare_report.md must include:
+
+Pass/fail matrix for all scenarios
+
+Before/after delta in performance indicators
+
+Cache hit rate simulation
+
+Data freshness behavior differences
+
+Circuit breaker efficiency results
+
+Shape
+
+Documentation / Explanation
+Provide a README.md including:
+
+How to run each project
+
+How to execute tests and read results
+
+Explanation for each test scenario:
+
+How it relates to enhancement goals
+
+Why it matters for performance/UX/robustness
+
+Common pitfalls:
+
+Over-fetching dimension data
+
+Incorrect fallback paths when pre-aggregation is unavailable
+
+Missing freshness metadata
+
+Incorrect rate-limit thresholds
+
+Export tasks blocking main query thread
+
+Limitations:
+
+Actual OLAP systems are simulated
+
+Latency is modeled, not measured
+
+Real distributed concurrency behavior is approximated
+
+Shape
+
+Deliverables
+
+Shape
+
+Project A – Baseline Report Service
+
+Folder: Project_A_BaselineReportService
+
+Contains:
+
+A simple monolithic implementation with:
+
+Single heavy endpoint
+
+No layered loading
+
+No pre-aggregation
+
+No incremental freshness
+
+Synchronous-only export
+
+tests/, logs/, results/
+
+requirements.txt, setup.sh, run_tests.sh
+
+Shape
+
+Project B – Enhanced Report Service
+
+Folder: Project_B_EnhancedReportService
+
+Contains:
+
+Full enhancement implementation:
+
+Layered loading
+
+Pre-aggregated caching
+
+Incremental freshness logic
+
+Smart column configuration
+
+Concurrency control & circuit breaking
+
+Asynchronous export task queue
+
+tests/, logs/, results/
+
+requirements.txt, setup.sh, run_tests.sh
+
+Shape
+
+Shared Artifacts
+
+test_scenarios.json
+
+run_all.sh
+
+compare_report.md
+
+Aggregated results under /results
+
+Shape
+
+Goal
+
+Deliver two fully reproducible project folders demonstrating and validating Enhancement: Operational Report Loading & Interaction Performance Optimization, including automated tests, scenario-based evaluations, logs, result files, and a final comparison report highlighting:
+
+Concrete performance improvements
+
+Better handling of concurrency and edge cases
+
+Improved data freshness and export capability
+
+Robustness against malformed inputs
+
+
+Implemented baseline and enhanced operational reporting services plus a reusable scenario harness, reproducible environment scripts, and consolidated reporting so you can validate performance and robustness improvements end-to-end.
+
+Legacy behavior is modeled by the monolithic BaselineReportService, which keeps the heavy synchronized flow, limited metadata, and synchronous exports to provide the “before” reference (Project_A_BaselineReportService/src/baseline_service/service.py (line 126)).
+The new EnhancedReportService adds layered caching, ClickHouse-style pre-aggregation, freshness tracking, cost-based throttling with circuit breaking, localized slicing, smart columns, and an async export queue (Project_B_EnhancedReportService/src/enhanced_service/service.py (line 247) for concurrency control,  (line 289) for the export queue, and  (lines 325-520) for the orchestrator/core/dimension/export handlers).
+Five structured scenarios (normal flow, peak load, early-morning freshness, complex slicing + async export, malformed input) drive both services through the shared harness so latency, cache hits, edge-case flags, and error handling can be compared uniformly (test_scenarios.json (line 1), shared/test_harness.py (lines 112-253), Project_A_BaselineReportService/tests/test_runner.py (line 1), Project_B_EnhancedReportService/tests/test_runner.py (line 1)).
+Each project now has standalone setup/run scripts and logs/results directories, while run_all.sh (line 1) plus aggregate_results.py (line 1) generate repo-level outputs (compare_report.md (line 1) and results/*.json|*.txt) for an immediate before/after view.
+README documents environment setup, scenario intent, pitfalls, and limitations so the workflow is reproducible on any machine (README.md (line 1)).
+Tests:
+
+bash run_all.sh
+Key outputs:
+
+Detailed per-project logs/results (Project_A_BaselineReportService/results/*.json, Project_B_EnhancedReportService/results/*.json).
+Aggregated artifacts results/baseline_results.json, results/enhanced_results.json, results/log_pre_baseline.txt, results/log_post_enhanced.txt.
+Comparison summary in compare_report.md (latency ratio 14.979x faster, cache-hit gain 0.2, circuit-breaker/export/freshness notes).
+Next steps (optional):
+
+Plug in a richer synthetic dataset or live OLAP source to stress more complex dimension hierarchies and verify pre-aggregation fallbacks.
+Extend the scenario suite with load-generation loops to simulate sustained concurrency and validate the throttling heuristics under longer timelines.
+10 files changed
++1417
+-15
+
+
+run_tests.sh
++1
+-1
+
+service.py
++287
+-0
+
+test_runner.py
++27
+-0
+
+run_tests.sh
++1
+-1
+
+service.py
++636
+-0
+
+test_runner.py
++27
+-0
+
+aggregate_results.py
++131
+-0
+
+run_all.sh
++10
+-1
+
+test_harness.py
++285
+-0
+
+test_scenarios.json
++12
+-12
+
+Run the entire project using the provided environment setup and execution scripts.
+Verify that the system launches successfully without errors.
+Execute all automated test cases and ensure they all pass.
+Capture the outputs, logs, and any error traces if failures occur.
+Confirm that the project meets the expected functionality and behaves consistently under all provided test scenarios.
+Summarize the runtime results and explicitly state whether all test cases passed.
+
+
+All environment/setup scripts completed cleanly via bash run_all.sh, which bootstrapped both project venvs, executed their test suites, and regenerated the aggregated comparison artifacts. Both baseline and enhanced scenario runs passed every test case (see Project_A_BaselineReportService/results/results_pre.json and Project_B_EnhancedReportService/results/results_post.json), with the shared logs (Project_A_BaselineReportService/logs/log_pre.txt, Project_B_EnhancedReportService/logs/log_post.txt) showing no errors. The consolidated summary (compare_report.md) confirms 5/5 scenarios succeeded and highlights the expected latency/caching/concurrency/export improvements. No failures or tracebacks occurred, so the system behaves as designed across all provided scenarios.
