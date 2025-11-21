@@ -1,0 +1,398 @@
+{
+  "description": "Test scenarios for Operational Report Enhancement evaluation",
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "scenario_01",
+      "test_name": "Normal Flow - Daily KPI Core Request",
+      "category": "standard_flow",
+      "description": "User requests daily KPIs, receives core KPIs quickly",
+      "backend_state": {
+        "cache_warm": false,
+        "freshness_lag": 0,
+        "peak_load": false
+      },
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": "2025-11-01",
+        "granularity": "daily"
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "query_latency_seconds",
+          "cache_hit",
+          "pre_aggregated",
+          "data_complete",
+          "last_sync",
+          "freshness_lag_seconds"
+        ],
+        "max_latency": 0.5,
+        "cache_hit": false,
+        "pre_aggregated": true,
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_02",
+      "test_name": "Normal Flow - Dimension Breakdown Request",
+      "category": "standard_flow",
+      "description": "Follow-up dimension fetch with reduced latency",
+      "backend_state": {
+        "cache_warm": false,
+        "freshness_lag": 0,
+        "peak_load": false
+      },
+      "request": {
+        "method": "get_dimension_breakdown",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": {
+          "region": ["north", "south", "east", "west"],
+          "channel": ["web", "mobile", "app"]
+        }
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "query_latency_seconds",
+          "cache_hit",
+          "pre_aggregated",
+          "cost_score",
+          "load_state"
+        ],
+        "max_latency": 0.5,
+        "pre_aggregated": true,
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_03",
+      "test_name": "Cache Hit - Repeated Query",
+      "category": "standard_flow",
+      "description": "Second identical request should hit cache",
+      "backend_state": {
+        "cache_warm": true,
+        "freshness_lag": 0,
+        "peak_load": false
+      },
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": "2025-11-01",
+        "granularity": "daily"
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "query_latency_seconds",
+          "cache_hit",
+          "cache_age_seconds"
+        ],
+        "max_latency": 0.1,
+        "cache_hit": true,
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_04",
+      "test_name": "Peak Load - High-Cost Query Rejection",
+      "category": "peak_load_flow",
+      "description": "Expensive query during peak hours triggers circuit breaker",
+      "backend_state": {
+        "cache_warm": false,
+        "freshness_lag": 0,
+        "peak_load": true
+      },
+      "request": {
+        "method": "get_dimension_breakdown",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": {
+          "region": ["north", "south", "east", "west", "central"],
+          "channel": ["web", "mobile", "app", "tablet", "desktop"],
+          "campaign": ["summer", "winter", "spring", "fall", "holiday"]
+        },
+        "filters": {
+          "age_group": ["18-25", "26-35", "36-45", "46-55", "55+"],
+          "customer_type": ["new", "returning", "vip"]
+        }
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "CIRCUIT_BREAKER_TRIGGERED",
+        "metadata_fields": [
+          "cost_score",
+          "load_state"
+        ],
+        "edge_case_flags": {
+          "circuit_breaker_triggered": true
+        }
+      }
+    },
+    {
+      "id": "scenario_05",
+      "test_name": "Early Morning - Incomplete Data Scenario",
+      "category": "incomplete_data_flow",
+      "description": "Early morning request receives partial data with freshness metadata",
+      "backend_state": {
+        "cache_warm": false,
+        "freshness_lag": 300,
+        "peak_load": false,
+        "incomplete_sync": true
+      },
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": "2025-11-20",
+        "granularity": "daily"
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "data_complete",
+          "last_sync",
+          "freshness_lag_seconds"
+        ],
+        "edge_case_flags": {
+          "incomplete_data": true
+        }
+      }
+    },
+    {
+      "id": "scenario_06",
+      "test_name": "Complex Slicing - Multi-Dimensional Filter",
+      "category": "complex_slicing",
+      "description": "Deeply nested dimension filters with correct handling",
+      "backend_state": {
+        "cache_warm": false,
+        "freshness_lag": 0,
+        "peak_load": false
+      },
+      "request": {
+        "method": "get_dimension_breakdown",
+        "date_range": "2025-11-01",
+        "granularity": "weekly",
+        "dimensions": {
+          "region": ["north", "south"],
+          "channel": ["web", "mobile"]
+        },
+        "filters": {
+          "revenue_tier": ["high", "medium"],
+          "customer_segment": ["enterprise", "smb"]
+        }
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "query_latency_seconds",
+          "pre_aggregated",
+          "cost_score"
+        ],
+        "max_latency": 0.5,
+        "pre_aggregated": true,
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_07",
+      "test_name": "Malformed Input - Missing Date Range",
+      "category": "error_handling",
+      "description": "Request without required date_range parameter",
+      "backend_state": {},
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": "",
+        "granularity": "daily"
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "MISSING_PARAMETER",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_08",
+      "test_name": "Malformed Input - Invalid Granularity",
+      "category": "error_handling",
+      "description": "Request with unsupported granularity value",
+      "backend_state": {},
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": "2025-11-01",
+        "granularity": "hourly"
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "INVALID_GRANULARITY",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_09",
+      "test_name": "Malformed Input - Non-String Date Range",
+      "category": "error_handling",
+      "description": "Type validation - date_range must be string",
+      "backend_state": {},
+      "request": {
+        "method": "get_core_kpis",
+        "date_range": 20251101,
+        "granularity": "daily"
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "INVALID_TYPE",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_10",
+      "test_name": "Malformed Input - Invalid Dimension Structure",
+      "category": "error_handling",
+      "description": "Dimensions must be a dictionary with list values",
+      "backend_state": {},
+      "request": {
+        "method": "get_dimension_breakdown",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": {
+          "region": "north"
+        }
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "INVALID_DIMENSION_STRUCTURE",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_11",
+      "test_name": "Malformed Input - Non-Dict Dimensions",
+      "category": "error_handling",
+      "description": "Dimensions parameter must be a dictionary",
+      "backend_state": {},
+      "request": {
+        "method": "get_dimension_breakdown",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": ["region", "channel"]
+      },
+      "expected": {
+        "status": "error",
+        "has_error": true,
+        "error_code": "INVALID_TYPE",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_12",
+      "test_name": "Export - Small Synchronous Export",
+      "category": "export_flow",
+      "description": "Small dataset export should be synchronous",
+      "backend_state": {},
+      "request": {
+        "method": "export_report",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "format": "excel",
+        "async_mode": false
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "export_type": "synchronous",
+        "metadata_fields": [
+          "export_latency_seconds",
+          "total_rows",
+          "file_size_kb"
+        ],
+        "max_latency": 1.0,
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_13",
+      "test_name": "Export - Large Asynchronous Export",
+      "category": "export_flow",
+      "description": "Large dataset export should queue async task",
+      "backend_state": {},
+      "request": {
+        "method": "export_report",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": {
+          "region": ["north", "south", "east", "west", "central"],
+          "channel": ["web", "mobile", "app", "tablet"]
+        },
+        "format": "csv",
+        "async_mode": true
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "export_type": "asynchronous",
+        "metadata_fields": [
+          "estimated_rows",
+          "format"
+        ],
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_14",
+      "test_name": "Export - Custom Column Selection",
+      "category": "export_flow",
+      "description": "Export with specific column selection",
+      "backend_state": {},
+      "request": {
+        "method": "export_report",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "format": "excel",
+        "columns": ["revenue", "orders", "conversion_rate"],
+        "async_mode": false
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "export_type": "synchronous",
+        "edge_case_flags": {}
+      }
+    },
+    {
+      "id": "scenario_15",
+      "test_name": "Layered Loading - Full Report with Layering",
+      "category": "layered_loading",
+      "description": "Complete report using layered loading strategy",
+      "backend_state": {},
+      "request": {
+        "method": "get_report_full",
+        "date_range": "2025-11-01",
+        "granularity": "daily",
+        "dimensions": {
+          "region": ["north", "south"],
+          "channel": ["web", "mobile"]
+        },
+        "layered": true
+      },
+      "expected": {
+        "status": "success",
+        "has_error": false,
+        "metadata_fields": [
+          "loading_strategy",
+          "dimension_metadata"
+        ],
+        "max_latency": 1.0,
+        "edge_case_flags": {}
+      }
+    }
+  ]
+}
