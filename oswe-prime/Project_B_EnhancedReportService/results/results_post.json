@@ -1,0 +1,737 @@
+[
+  {
+    "id": "s1",
+    "name": "daily_core_then_detail",
+    "result": {
+      "status": "ok",
+      "metrics": {
+        "impressions": 695352,
+        "clicks": 69007,
+        "revenue": 668087.89
+      },
+      "core_time": 0.3003571033477783,
+      "core2_time": 1.71661376953125e-05,
+      "detail_time": 0.6002788543701172,
+      "cache_hit_core": true,
+      "cache_hit_detail": false
+    }
+  },
+  {
+    "id": "s2",
+    "name": "high_cost_peak_load",
+    "result": {
+      "status": "ok",
+      "elapsed": 6.4373016357421875e-06,
+      "res": {
+        "status": "ok",
+        "rows": [
+          {
+            "region": "NA",
+            "day": "2025-11-01",
+            "impressions": 7200,
+            "clicks": 788,
+            "revenue": 6970.179999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-01",
+            "impressions": 7541,
+            "clicks": 846,
+            "revenue": 8267.86
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-01",
+            "impressions": 7880,
+            "clicks": 857,
+            "revenue": 6699.39
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-02",
+            "impressions": 6946,
+            "clicks": 823,
+            "revenue": 7357.570000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-02",
+            "impressions": 7415,
+            "clicks": 761,
+            "revenue": 6294.420000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-02",
+            "impressions": 8385,
+            "clicks": 937,
+            "revenue": 8672.46
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-03",
+            "impressions": 7128,
+            "clicks": 681,
+            "revenue": 5524.49
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-03",
+            "impressions": 9052,
+            "clicks": 766,
+            "revenue": 7685.97
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-03",
+            "impressions": 8318,
+            "clicks": 817,
+            "revenue": 7793.049999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-04",
+            "impressions": 7782,
+            "clicks": 726,
+            "revenue": 8047.450000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-04",
+            "impressions": 6835,
+            "clicks": 831,
+            "revenue": 7240.56
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-04",
+            "impressions": 6944,
+            "clicks": 821,
+            "revenue": 9523.640000000001
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-05",
+            "impressions": 7099,
+            "clicks": 720,
+            "revenue": 8539.1
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-05",
+            "impressions": 7587,
+            "clicks": 890,
+            "revenue": 7697.720000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-05",
+            "impressions": 7826,
+            "clicks": 742,
+            "revenue": 7138.38
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-06",
+            "impressions": 8335,
+            "clicks": 790,
+            "revenue": 6032.019999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-06",
+            "impressions": 6910,
+            "clicks": 820,
+            "revenue": 7645.579999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-06",
+            "impressions": 6920,
+            "clicks": 796,
+            "revenue": 6491.039999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-07",
+            "impressions": 7347,
+            "clicks": 715,
+            "revenue": 6499.989999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-07",
+            "impressions": 8264,
+            "clicks": 788,
+            "revenue": 8206.38
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-07",
+            "impressions": 8224,
+            "clicks": 489,
+            "revenue": 6700.99
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-08",
+            "impressions": 9444,
+            "clicks": 738,
+            "revenue": 6666.98
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-08",
+            "impressions": 7039,
+            "clicks": 626,
+            "revenue": 7435.210000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-08",
+            "impressions": 8508,
+            "clicks": 729,
+            "revenue": 7974.82
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-09",
+            "impressions": 6150,
+            "clicks": 860,
+            "revenue": 8497.44
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-09",
+            "impressions": 6083,
+            "clicks": 777,
+            "revenue": 6382.929999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-09",
+            "impressions": 7829,
+            "clicks": 791,
+            "revenue": 7037.01
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-10",
+            "impressions": 8889,
+            "clicks": 598,
+            "revenue": 6969.55
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-10",
+            "impressions": 8170,
+            "clicks": 649,
+            "revenue": 9201.12
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-10",
+            "impressions": 7787,
+            "clicks": 731,
+            "revenue": 6854.289999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-11",
+            "impressions": 6890,
+            "clicks": 719,
+            "revenue": 6466.6100000000015
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-11",
+            "impressions": 5976,
+            "clicks": 930,
+            "revenue": 7079.02
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-11",
+            "impressions": 7779,
+            "clicks": 841,
+            "revenue": 7653.870000000001
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-12",
+            "impressions": 7781,
+            "clicks": 831,
+            "revenue": 8648.650000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-12",
+            "impressions": 8022,
+            "clicks": 659,
+            "revenue": 6234.129999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-12",
+            "impressions": 8604,
+            "clicks": 847,
+            "revenue": 6478.67
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-13",
+            "impressions": 7145,
+            "clicks": 682,
+            "revenue": 7711.84
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-13",
+            "impressions": 7091,
+            "clicks": 824,
+            "revenue": 7203.989999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-13",
+            "impressions": 9415,
+            "clicks": 530,
+            "revenue": 8518.94
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-14",
+            "impressions": 7710,
+            "clicks": 669,
+            "revenue": 6157.829999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-14",
+            "impressions": 10553,
+            "clicks": 689,
+            "revenue": 6724.27
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-14",
+            "impressions": 6650,
+            "clicks": 1002,
+            "revenue": 5553.21
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-15",
+            "impressions": 9402,
+            "clicks": 583,
+            "revenue": 8470.33
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-15",
+            "impressions": 7095,
+            "clicks": 868,
+            "revenue": 8915.26
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-15",
+            "impressions": 7520,
+            "clicks": 722,
+            "revenue": 7974.29
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-16",
+            "impressions": 5316,
+            "clicks": 922,
+            "revenue": 6409.24
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-16",
+            "impressions": 7754,
+            "clicks": 672,
+            "revenue": 8822.61
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-16",
+            "impressions": 6175,
+            "clicks": 624,
+            "revenue": 9530.509999999997
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-17",
+            "impressions": 6407,
+            "clicks": 738,
+            "revenue": 6950.900000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-17",
+            "impressions": 6162,
+            "clicks": 825,
+            "revenue": 7996.5
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-17",
+            "impressions": 9524,
+            "clicks": 792,
+            "revenue": 7606.159999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-18",
+            "impressions": 7063,
+            "clicks": 839,
+            "revenue": 7136.26
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-18",
+            "impressions": 8458,
+            "clicks": 674,
+            "revenue": 8941.510000000002
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-18",
+            "impressions": 8251,
+            "clicks": 671,
+            "revenue": 6148.3
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-19",
+            "impressions": 7209,
+            "clicks": 656,
+            "revenue": 5110.320000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-19",
+            "impressions": 7083,
+            "clicks": 936,
+            "revenue": 7154.700000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-19",
+            "impressions": 7999,
+            "clicks": 906,
+            "revenue": 7535.269999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-20",
+            "impressions": 6161,
+            "clicks": 616,
+            "revenue": 6029.96
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-20",
+            "impressions": 8014,
+            "clicks": 703,
+            "revenue": 7822.009999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-20",
+            "impressions": 8498,
+            "clicks": 902,
+            "revenue": 7107.619999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-21",
+            "impressions": 8431,
+            "clicks": 795,
+            "revenue": 7427.68
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-21",
+            "impressions": 7223,
+            "clicks": 620,
+            "revenue": 6631.39
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-21",
+            "impressions": 9113,
+            "clicks": 786,
+            "revenue": 7998.85
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-22",
+            "impressions": 7314,
+            "clicks": 939,
+            "revenue": 6743.14
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-22",
+            "impressions": 6851,
+            "clicks": 841,
+            "revenue": 9326.560000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-22",
+            "impressions": 8392,
+            "clicks": 868,
+            "revenue": 7508.250000000001
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-23",
+            "impressions": 7776,
+            "clicks": 806,
+            "revenue": 7013.5599999999995
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-23",
+            "impressions": 7297,
+            "clicks": 686,
+            "revenue": 8840.91
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-23",
+            "impressions": 6599,
+            "clicks": 621,
+            "revenue": 5636.0599999999995
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-24",
+            "impressions": 6573,
+            "clicks": 904,
+            "revenue": 7612.690000000001
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-24",
+            "impressions": 7880,
+            "clicks": 683,
+            "revenue": 8413.69
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-24",
+            "impressions": 9002,
+            "clicks": 583,
+            "revenue": 5016.839999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-25",
+            "impressions": 10603,
+            "clicks": 758,
+            "revenue": 8882.359999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-25",
+            "impressions": 8230,
+            "clicks": 887,
+            "revenue": 8873.26
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-25",
+            "impressions": 8597,
+            "clicks": 866,
+            "revenue": 8093.77
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-26",
+            "impressions": 8870,
+            "clicks": 798,
+            "revenue": 5675.749999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-26",
+            "impressions": 7681,
+            "clicks": 841,
+            "revenue": 8088.14
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-26",
+            "impressions": 7331,
+            "clicks": 693,
+            "revenue": 9310.91
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-27",
+            "impressions": 7119,
+            "clicks": 780,
+            "revenue": 8338.68
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-27",
+            "impressions": 7045,
+            "clicks": 1120,
+            "revenue": 8405.710000000001
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-27",
+            "impressions": 8407,
+            "clicks": 666,
+            "revenue": 5929.240000000001
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-28",
+            "impressions": 7566,
+            "clicks": 735,
+            "revenue": 8122.639999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-28",
+            "impressions": 7570,
+            "clicks": 864,
+            "revenue": 8386.28
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-28",
+            "impressions": 7401,
+            "clicks": 824,
+            "revenue": 6885.59
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-29",
+            "impressions": 8243,
+            "clicks": 646,
+            "revenue": 6587.739999999999
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-29",
+            "impressions": 7666,
+            "clicks": 791,
+            "revenue": 7041.0
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-29",
+            "impressions": 7483,
+            "clicks": 571,
+            "revenue": 6931.589999999999
+          },
+          {
+            "region": "NA",
+            "day": "2025-11-30",
+            "impressions": 9114,
+            "clicks": 885,
+            "revenue": 7436.45
+          },
+          {
+            "region": "EU",
+            "day": "2025-11-30",
+            "impressions": 7922,
+            "clicks": 747,
+            "revenue": 6972.599999999999
+          },
+          {
+            "region": "APAC",
+            "day": "2025-11-30",
+            "impressions": 8509,
+            "clicks": 628,
+            "revenue": 7816.1900000000005
+          }
+        ],
+        "cache_hit": true
+      }
+    }
+  },
+  {
+    "id": "s3",
+    "name": "early_morning_incomplete",
+    "result": {
+      "status": "ok",
+      "metrics": {
+        "impressions": 695352,
+        "clicks": 69007,
+        "revenue": 668087.89
+      },
+      "freshness": {
+        "last_full_sync": "2025-11-19T01:00:00Z",
+        "last_incremental_sync": null,
+        "in_progress_incremental": false
+      },
+      "elapsed": 0.30092620849609375
+    }
+  },
+  {
+    "id": "s4",
+    "name": "complex_slicing",
+    "result": {
+      "status": "ok",
+      "elapsed": 0.6006364822387695,
+      "rows": 90
+    }
+  },
+  {
+    "id": "s5",
+    "name": "malformed_input",
+    "result": {
+      "status": "ok",
+      "error_handled": "dimension must be a string"
+    }
+  },
+  {
+    "id": "s6",
+    "name": "export_behavior",
+    "result": {
+      "sync": {
+        "status": "ok",
+        "sync": true,
+        "rows_exported": 50
+      },
+      "async": {
+        "status": "done",
+        "rows": 2000,
+        "result": {
+          "rows_exported": 2000
+        }
+      },
+      "sync_elapsed": 0.5030312538146973,
+      "elapsed": 0.5030312538146973
+    }
+  },
+  {
+    "id": "s7",
+    "name": "pre_aggregation_compare",
+    "result": {
+      "pre": {
+        "impressions": 695352,
+        "clicks": 69007,
+        "revenue": 668087.89
+      },
+      "raw": {
+        "impressions": 695352,
+        "clicks": 69007,
+        "revenue": 668087.89
+      },
+      "equal": true,
+      "pre_elapsed": 0.3005526065826416,
+      "raw_elapsed": 0.3016469478607178
+    }
+  }
+]
